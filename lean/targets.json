@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ffcfccb9468f022fa81b83d3cc37211b2c840ae84da84fdfcecab9144b26164a",
-      "source": {
-        "revision": "c27edfafb5306addc547d3ea044c30a69b3420fa",
-        "path": "README.md",
-        "sha256": "82e859894e33b048456f29496d76902f032ab816b53f32e1fa582b777b40a149",
-        "authors": [
-          "Paul Erdős",
-          "Fritz Herzog",
-          "George Piranian"
-        ],
-        "locator": "Erdős, Herzog and Piranian, Metric properties of polynomials, §4, p. 134, Problem 3, first question.",
-        "prior_credit": "Erdős, Herzog and Piranian gave the roots-of-unity upper obstruction. YuJian Geng and Dong Qiu proved the matching asymptotic lower bound and the sharp limit in Theorem 1.1 of their preprint, with a public Lean companion."
-      },
       "reading": {
         "en": {
           "statement": "Determine the leading asymptotic of the guaranteed inradius. Its exact target is\n$$\n\\lim_{n\\to\\infty} n\\rho_n=\\frac{\\pi}{2}.\n$$",
@@ -37,7 +23,45 @@
           "title": "Erdős、Herzog 和 Piranian 的多项式次水平集内半径渐近问题",
           "value": "这个极限给出在所有满足条件的同次数多项式中可以保证的内半径的最佳首项系数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "闭单位盘允许单位圆上的根及重根。次水平集和内切圆盘均用严格不等式。自然数上的 atTop 忽略 n=0。",
+        "correspondence": {
+          "conclusion": "正次数趋于无穷时，次数乘以保证内半径趋于 π/2，等价于保证内半径渐近于 π/(2n)。",
+          "correspondence": "展开 Lean 的两个半径定义后，度数、根族、严格不等式、圆心、极值次序与式（1.1）对应，实数极限与定理 1.1 的式（1.2）对应。",
+          "definitions": "每个多项式先对能置入严格次水平集的正半径开圆盘取上确界，再对同一正次数的所有允许多项式取下确界。",
+          "hypotheses": "次数为正整数。多项式首一，根在复平面闭单位盘中并按重数列出。圆心可为任意复数。",
+          "reviewer": "site-review-TKpRNOsKiXzB4daicknQMoLpHzo4TycQu4Ochx1EWv8",
+          "scope": "评审覆盖第 3 题第一问的精确解答。定理 1.1 的统一下界允许任意正误差及依赖该误差的次数门槛。其后的说明给出 R₁=1，具体表明 π/(2n) 在有限次数时未必是保证下界。",
+          "source_statement": "原刊第 125 页式（1）给出首一根乘积形式及严格次水平集。第 134 页第 3 题先定义保证半径，再询问其渐近行为。Geng–Qiu 第 1 节式（1.1）和定理 1.1 给出所求精确极限。"
+        },
+        "dependencies": "冻结声明直接导入 Mathlib，以有限积、复数范数、开球、实数上下确界与自然数滤子表达目标。文献和公开 Lean 伴侣提供出处及静态类型对照。",
+        "domains": "次数为自然数且数学定义使用正次数。根和圆心为复数，半径、下确界和极限值为实数。",
+        "evidence": {
+          "audit_sha256": "bb7f93dd7e9a8783557ed294c0617ae791e45a2601af94e3240e50b2c09df56d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ea133984710ab550ac7a59c132093630ba8ba730ab4b728df99b1176f80764ab"
+        },
+        "nonvacuity": "零根族给出 f(w)=wⁿ。每个正次数多项式在根附近含正半径圆盘，且 E(f) 包含于以零为圆心、半径为 2 的开圆盘。",
+        "preparer": "site-publication-c27edfafb5306addc547d3ea044c30a69b3420fa",
+        "reviewer": "site-review-TKpRNOsKiXzB4daicknQMoLpHzo4TycQu4Ochx1EWv8",
+        "source_sha256": "82e859894e33b048456f29496d76902f032ab816b53f32e1fa582b777b40a149",
+        "target_digest": "ffcfccb9468f022fa81b83d3cc37211b2c840ae84da84fdfcecab9144b26164a"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Fritz Herzog",
+          "George Piranian"
+        ],
+        "locator": "Erdős, Herzog and Piranian, Metric properties of polynomials, §4, p. 134, Problem 3, first question.",
+        "path": "README.md",
+        "prior_credit": "Erdős, Herzog and Piranian gave the roots-of-unity upper obstruction. YuJian Geng and Dong Qiu proved the matching asymptotic lower bound and the sharp limit in Theorem 1.1 of their preprint, with a public Lean companion.",
+        "revision": "c27edfafb5306addc547d3ea044c30a69b3420fa",
+        "sha256": "82e859894e33b048456f29496d76902f032ab816b53f32e1fa582b777b40a149"
+      },
+      "state": "ready",
+      "target_digest": "ffcfccb9468f022fa81b83d3cc37211b2c840ae84da84fdfcecab9144b26164a"
     }
   }
 }

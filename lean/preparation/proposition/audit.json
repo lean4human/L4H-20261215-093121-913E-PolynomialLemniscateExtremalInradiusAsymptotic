@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "单位圆上的根、零根和重根都在定义域内。数学族从 n=1 开始，Lean 极限在次数最终为正的尾部求值。",
+      "clause": "admissible-polynomials",
+      "conclusion": "有限根族与允许的多项式类给出相同的内半径取值集合，重复枚举同一多项式不影响下确界。",
+      "definitions": "n 个首一线性因子的有限积恰为对应的复系数首一 n 次多项式，复数域因式分解给出反向表示。",
+      "dependencies": "这里使用复数域的因式分解与有限乘积的交换性，换一种根排列保留相同的多项式值。",
+      "hypotheses": "统一使用复范数小于等于 1。索引函数可重复取值，因此每个根按重数获得相应因子。",
+      "nonvacuity": "任取正次数，把所有根设为零即得 f(w)=wⁿ，故求下确界的多项式类非空。",
+      "quantifiers": "对固定正次数取全部 Fin n 到复数的函数，再要求每个索引处的根都满足模长条件。",
+      "scope_and_credit": "该族沿用原刊式（1）及第 134 页第 3 题的闭单位盘约束，Geng–Qiu 式（1.1）在同一多项式族上求极值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "满足 |f(w)|=1 的点排除在集合外，满足 f(w)=0 的点在集合内，即使该根位于单位圆。",
+      "clause": "strict-sublevel",
+      "conclusion": "同一个根族在题面与 Lean 中产生同一个点集，圆盘包含关系因而在同一集合内判断。",
+      "definitions": "有限积等于 f(w)，复数范数等于复模，所以 Lean 集合正好由原刊的严格单位次水平不等式定义。",
+      "dependencies": "多项式求值和复数取模都是连续的，故严格单位次水平集是开集。冻结声明使用 Mathlib 的复数范数。",
+      "hypotheses": "阈值为实数 1，条件为严格小于。闭单位盘条件作用于根本身，w 的定义域是整个复平面。",
+      "nonvacuity": "正次数至少有一个列出的根，乘积在那里为零。连续性进一步保证根附近有属于 E(f) 的开邻域。",
+      "quantifiers": "对每个复数 w 用同一根族评价有限乘积，是否属于 E(f) 完全由该处的复数值决定。",
+      "scope_and_credit": "原刊第 125 页式（1）之后给出相同的严格次水平集。Geng–Qiu 第 1 节以 Ωₚ 表示该点集。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "半径边界上的点不在开盘内。可行开盘包含任意同心较小闭盘，故开盘和闭盘约定给出相同的上确界。",
+      "clause": "open-disk",
+      "conclusion": "复数开球与题面开圆盘逐点相同，其包含性可直接交给固定多项式的半径集合定义。",
+      "definitions": "复平面中的 Metric.ball 以欧氏距离严格小于半径定义，对应题面的 |w−a|<r。",
+      "dependencies": "开球的度量来自复数范数，复数两点的距离等于其差的模，故符号条件与欧氏开盘一致。",
+      "hypotheses": "圆心变量只有复数类型约束。外层只收集正实数半径，开球的距离条件始终使用严格比较。",
+      "nonvacuity": "任取正次数多项式的一个根为圆心，连续性给出一个可行半径。存在量词还允许所有其他复数圆心。",
+      "quantifiers": "每次判断半径可行时，存在量词遍历所有复数圆心。同一多项式允许不同半径使用不同圆心。",
+      "scope_and_credit": "Geng–Qiu 式（1.1）后的说明明确采用任意圆心的欧氏开盘。该论文第 2 节另行研究以根为圆心的半径。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "根在闭单位盘，故 |w|≥2 时每个因子的模至少为 1。任何可行开盘半径至多为 2。",
+      "clause": "individual-inradius",
+      "conclusion": "个体内半径是所有可行半径的上确界。此定义允许用半径序列逼近该值，也适用于上确界已达到的情况。",
+      "definitions": "sSup 的输入正是具有圆心见证的正半径集合，该函数的值是这一集合的最小上界。",
+      "dependencies": "有限乘积的连续性保证正半径见证，复范数的反三角不等式和开盘直径给出统一有界性。",
+      "hypotheses": "半径严格为正，圆盘内每点均满足乘积范数严格小于 1。两处严格比较共同确定可行性。",
+      "nonvacuity": "连续性在根附近给出正可行半径，几何有界性给出半径上界，因此实数上确界具有标准极值意义。",
+      "quantifiers": "先固定多项式的整个根族，对每个正实数半径询问是否存在圆心使开盘包含在次水平集中。",
+      "scope_and_credit": "个体半径对应 Geng–Qiu 式（1.1）的 ρ(p)，直接表达原刊第 3 题所说的内切盘半径。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最优保证值可由多项式序列逼近。下确界定义适用于没有最小值见证的情形，次数零也不参与极限判断。",
+      "clause": "guaranteed-inradius",
+      "conclusion": "下确界是对所有允许多项式都成立的内半径最佳下界。任何严格低于该下界的正半径都能由相应圆盘见证。",
+      "definitions": "sInf 的集合成员 r 必须等于某一允许根族的个体内半径，故求的是这个内半径函数的取值下确界。",
+      "dependencies": "闭单位盘的根界与三角不等式给出正下界。个体可行半径有上界，所以 sInf 的输入为非空实数值集合且下有界。",
+      "hypotheses": "每个根的模均至多为 1。全部多项式拥有同一个次数，各多项式内部可独立选择圆心。",
+      "nonvacuity": "f(w)=wⁿ 给出内半径 1。以任一根为圆心，半径 3^(1−n) 的开盘可行，因为其余因子的模均小于 3。",
+      "quantifiers": "固定正次数后遍历全部允许根族，并先分别求每个根族的内半径，外层再对得到的值取下确界。",
+      "scope_and_credit": "原刊第 134 页的保证半径在 Geng–Qiu 式（1.1）中记作 Rₙ，二者的内外极值作用对象一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "次数零是 atTop 的有限例外。n=1 的保证内半径为 1，π/2 系数只在大次数的极限中保证。",
+      "clause": "sharp-limit",
+      "conclusion": "极限同时给出任意正误差下最终成立的统一下界，并约束最优保证值的渐近上界。单位根构型见证后者。",
+      "definitions": "Lean 将次数转为实数后乘以保证半径，Tendsto 的目标是实数 π/2 的邻域滤子。",
+      "dependencies": "冻结目标使用 Mathlib 的实数、π、乘法和滤子。展开定义后与作者固定声明的类型逐项静态对应。",
+      "hypotheses": "次数最终满足 n≥1，因而可把 nρₙ 的极限与 π/(2n) 的首项渐近互换。每个 ρₙ 延续先上后下的定义。",
+      "nonvacuity": "正次数时允许族非空且内半径有限。p(w)=wⁿ−1 给出匹配的渐近上界，因此精确系数是可检验的。",
+      "quantifiers": "atTop 表示次数越过某个门槛后的全部自然数。门槛可依赖正误差，统一下界覆盖该次数的每个允许多项式。",
+      "scope_and_credit": "原刊第 134 页提出渐近问句并给出上界例子。精确极限及匹配的统一渐近下界归于 Geng–Qiu 定理 1.1。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ea133984710ab550ac7a59c132093630ba8ba730ab4b728df99b1176f80764ab",
+  "repository": "lean4human/L4H-20261215-093121-913E-PolynomialLemniscateExtremalInradiusAsymptotic",
+  "reviewer_operation": "site-review-TKpRNOsKiXzB4daicknQMoLpHzo4TycQu4Ochx1EWv8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 125 页式（1）与第 134 页第 3 题确定多项式、闭单位根盘、严格次水平集及保证半径的原始问题。Geng–Qiu arXiv:2609.06461v1 式（1.1）明确了任意圆心、正开盘半径和先取上确界再取下确界。定理 1.1 的式（1.2）明确给出精确极限。第 7 节给出统一渐近下界及单位根构型的匹配上界。逐条对照覆盖题面全部数学条件，零次索引在 atTop 中是有限例外。",
+  "source_digest": "82e859894e33b048456f29496d76902f032ab816b53f32e1fa582b777b40a149",
+  "target_id": "proposition"
+}
