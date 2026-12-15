@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\geq 1$ be an integer and let $\\mathcal P_n$ be the family of monic polynomials $f(w)=\\prod_{i=1}^{n}(w-z_i)$ with $z_i\\in\\mathbb C$ and $|z_i|\\leq 1$ for every index. The list contains the roots with multiplicity.",
+      "id": "admissible-polynomials",
+      "lean_fragment": "∃ roots : Fin n → ℂ,\n    (∀ i, ‖roots i‖ ≤ 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $E(f)=\\{w\\in\\mathbb C: |f(w)|<1\\}$.",
+      "id": "strict-sublevel",
+      "lean_fragment": "{w : ℂ | ‖∏ i : Fin n, (w - roots i)‖ < 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any center $a\\in\\mathbb C$, write $B(a,r)=\\{w\\in\\mathbb C: |w-a|<r\\}$.",
+      "id": "open-disk",
+      "lean_fragment": "∃ center : ℂ,\n    Metric.ball center r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho(f)=\\sup\\{r>0 : \\exists a\\in\\mathbb C,\\ B(a,r)\\subseteq E(f)\\}",
+      "id": "individual-inradius",
+      "lean_fragment": "sSup {r : ℝ | 0 < r ∧ ∃ center : ℂ,\n    Metric.ball center r ⊆ {w : ℂ | ‖∏ i : Fin n, (w - roots i)‖ < 1}}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_n=\\inf_{f\\in\\mathcal P_n}\\rho(f)",
+      "id": "guaranteed-inradius",
+      "lean_fragment": "sInf {r : ℝ | ∃ roots : Fin n → ℂ,\n    (∀ i, ‖roots i‖ ≤ 1) ∧ r = erdos1039Inradius roots}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{n\\to\\infty} n\\rho_n=\\frac{\\pi}{2}.",
+      "id": "sharp-limit",
+      "lean_fragment": "Filter.Tendsto (fun n : ℕ => (n : ℝ) * erdos1039GuaranteedInradius n)\n    Filter.atTop (𝓝 (Real.pi / 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c27edfafb5306addc547d3ea044c30a69b3420fa",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states that the guaranteed inradius is asymptotic to half pi divided by the degree, with the center free to vary for each polynomial.",
+      "credit": "Erdős, Herzog and Piranian posed the asymptotic question and used the roots-of-unity example for the upper obstruction. Geng and Qiu established the matching lower bound and the sharp limit in Theorem 1.1.",
+      "motivation": "For each positive degree, how large a disk can every strict unit sublevel set contain when all the roots lie in the closed unit disk?",
+      "statement": "Determine the leading asymptotic of the guaranteed inradius. Its exact target is\n$$\n\\lim_{n\\to\\infty} n\\rho_n=\\frac{\\pi}{2}.\n$$",
+      "title": "Sharp asymptotic inradius of Erdős, Herzog and Piranian’s polynomial sublevel sets"
+    },
+    "zh": {
+      "contribution": "Lean 目标刻画保证内半径的首项 圆周率的一半除以多项式次数，允许对每个多项式分别选择圆心。",
+      "credit": "Erdős、Herzog 和 Piranian 提出渐近问题，并用单位根构型给出上界障碍。Geng 和 Qiu 在定理 1.1 中证明了匹配的下界和精确极限。",
+      "motivation": "根都在闭单位盘内时，给定正次数，所有这类多项式的严格单位次水平集能保证容纳多大的圆盘？",
+      "statement": "求保证内半径的首项渐近式。对应的精确目标是\n$$\n\\lim_{n\\to\\infty} n\\rho_n=\\frac{\\pi}{2}.\n$$",
+      "title": "Erdős、Herzog 和 Piranian 的多项式次水平集内半径渐近问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-093121-913E-PolynomialLemniscateExtremalInradiusAsymptotic",
+  "review_scope": {
+    "boundary_cases": "闭单位盘允许单位圆上的根及重根。次水平集和内切圆盘均用严格不等式。自然数上的 atTop 忽略 n=0。",
+    "correspondence": {
+      "conclusion": "正次数趋于无穷时，次数乘以保证内半径趋于 π/2，等价于保证内半径渐近于 π/(2n)。",
+      "correspondence": "展开 Lean 的两个半径定义后，度数、根族、严格不等式、圆心、极值次序与式（1.1）对应，实数极限与定理 1.1 的式（1.2）对应。",
+      "definitions": "每个多项式先对能置入严格次水平集的正半径开圆盘取上确界，再对同一正次数的所有允许多项式取下确界。",
+      "hypotheses": "次数为正整数。多项式首一，根在复平面闭单位盘中并按重数列出。圆心可为任意复数。",
+      "reviewer": "site-review-TKpRNOsKiXzB4daicknQMoLpHzo4TycQu4Ochx1EWv8",
+      "scope": "评审覆盖第 3 题第一问的精确解答。定理 1.1 的统一下界允许任意正误差及依赖该误差的次数门槛。其后的说明给出 R₁=1，具体表明 π/(2n) 在有限次数时未必是保证下界。",
+      "source_statement": "原刊第 125 页式（1）给出首一根乘积形式及严格次水平集。第 134 页第 3 题先定义保证半径，再询问其渐近行为。Geng–Qiu 第 1 节式（1.1）和定理 1.1 给出所求精确极限。"
+    },
+    "dependencies": "冻结声明直接导入 Mathlib，以有限积、复数范数、开球、实数上下确界与自然数滤子表达目标。文献和公开 Lean 伴侣提供出处及静态类型对照。",
+    "domains": "次数为自然数且数学定义使用正次数。根和圆心为复数，半径、下确界和极限值为实数。",
+    "nonvacuity": "零根族给出 f(w)=wⁿ。每个正次数多项式在根附近含正半径圆盘，且 E(f) 包含于以零为圆心、半径为 2 的开圆盘。",
+    "preparer": "site-publication-c27edfafb5306addc547d3ea044c30a69b3420fa",
+    "reviewer": "site-review-TKpRNOsKiXzB4daicknQMoLpHzo4TycQu4Ochx1EWv8",
+    "source_sha256": "82e859894e33b048456f29496d76902f032ab816b53f32e1fa582b777b40a149",
+    "target_digest": "ffcfccb9468f022fa81b83d3cc37211b2c840ae84da84fdfcecab9144b26164a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Fritz Herzog",
+      "George Piranian"
+    ],
+    "locator": "Erdős, Herzog and Piranian, Metric properties of polynomials, §4, p. 134, Problem 3, first question.",
+    "path": "README.md",
+    "prior_credit": "Erdős, Herzog and Piranian gave the roots-of-unity upper obstruction. YuJian Geng and Dong Qiu proved the matching asymptotic lower bound and the sharp limit in Theorem 1.1 of their preprint, with a public Lean companion.",
+    "revision": "c27edfafb5306addc547d3ea044c30a69b3420fa",
+    "sha256": "82e859894e33b048456f29496d76902f032ab816b53f32e1fa582b777b40a149"
+  },
+  "source_digest": "82e859894e33b048456f29496d76902f032ab816b53f32e1fa582b777b40a149",
+  "sources": {
+    "README.md": {
+      "sha256": "82e859894e33b048456f29496d76902f032ab816b53f32e1fa582b777b40a149"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\n\nnoncomputable def erdos1039Inradius {n : ℕ} (roots : Fin n → ℂ) : ℝ :=\n  sSup {r : ℝ | 0 < r ∧ ∃ center : ℂ,\n    Metric.ball center r ⊆ {w : ℂ | ‖∏ i : Fin n, (w - roots i)‖ < 1}}\n\nnoncomputable def erdos1039GuaranteedInradius (n : ℕ) : ℝ :=\n  sInf {r : ℝ | ∃ roots : Fin n → ℂ,\n    (∀ i, ‖roots i‖ ≤ 1) ∧ r = erdos1039Inradius roots}\n\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto (fun n : ℕ => (n : ℝ) * erdos1039GuaranteedInradius n)\n    Filter.atTop (𝓝 (Real.pi / 2))\n",
+    "state": "preparing",
+    "target_digest": "ffcfccb9468f022fa81b83d3cc37211b2c840ae84da84fdfcecab9144b26164a"
+  },
+  "target_id": "proposition"
+}
