@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-093121-913E-PolynomialLemniscateExtremalInradiusAsymptotic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ffcfccb9468f022fa81b83d3cc37211b2c840ae84da84fdfcecab9144b26164a",
+      "source": {
+        "revision": "564171221fd6729e0e685b174070f74e56a4dace",
+        "path": "README.md",
+        "sha256": "f2e3d7ffc4f90af1d36e56a58a679a2441922e41bb226975d89bdd652b8a20b2",
+        "authors": [
+          "Paul Erdős",
+          "Fritz Herzog",
+          "George Piranian"
+        ],
+        "locator": "Erdős, Herzog and Piranian, Metric properties of polynomials, §4, p. 134, Problem 3, first question.",
+        "prior_credit": "Erdős, Herzog and Piranian gave the roots-of-unity upper obstruction. YuJian Geng and Dong Qiu proved the matching asymptotic lower bound and the sharp limit in Theorem 1.1 of their preprint, with a public Lean companion."
+      },
+      "reading": {
+        "en": {
+          "statement": "Determine the leading asymptotic of the guaranteed inradius. Its exact target is\n$$\n\\lim_{n\\to\\infty} n\\rho_n=\\frac{\\pi}{2}.\n$$",
+          "title": "Sharp asymptotic inradius of Erdős, Herzog and Piranian’s polynomial sublevel sets",
+          "value": "The limit specifies the optimal leading coefficient for the inradius guaranteed over all admissible degree-n polynomials."
+        },
+        "zh": {
+          "statement": "求保证内半径的首项渐近式。对应的精确目标是\n$$\n\\lim_{n\\to\\infty} n\\rho_n=\\frac{\\pi}{2}.\n$$",
+          "title": "Erdős、Herzog 和 Piranian 的多项式次水平集内半径渐近问题",
+          "value": "这个极限给出在所有满足条件的同次数多项式中可以保证的内半径的最佳首项系数。"
+        }
+      }
+    }
+  }
 }
